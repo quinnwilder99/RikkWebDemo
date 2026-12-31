@@ -512,6 +512,30 @@
                         </li>
                         <li>
                             <div class="timelineUnit">
+                                <h4>File Locker <span class="timelineDate">Oct 2026 – Present</span></h4>
+                                <p>Encrypted folders for Windows that open like a USB stick.</p>
+                                <ul>
+                                    <li>Built an encrypted vault app in Rust for Windows 10 and 11: unlock a folder with a password and it opens as a drive in Explorer; lock it and the drive disappears.</li>
+                                    <li>Encrypted file contents and names with AES-256, using Argon2id for passwords and a recovery key for forgotten ones.</li>
+                                    <li>Added automatic locking, encrypted backups that keep earlier versions, a tray app (Slint), and a full command-line tool.</li>
+                                    <li>Designed it to survive crashes and power cuts, backed by 140+ automated tests covering crash recovery, damaged files, and the mounted drive.</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="timelineUnit">
+                                <h4>Droplock <span class="timelineDate">Dec 2026 – Present</span></h4>
+                                <p>One .exe. Drop it in a folder, double-click, locked.</p>
+                                <ul>
+                                    <li>Built a single-file folder lock for Windows in Rust, with nothing to install and an optional virtual drive that shows files without unlocking the folder.</li>
+                                    <li>Encrypted contents, names, and dates with AES-256-GCM, giving every file its own key and using Argon2id to slow down password guessing.</li>
+                                    <li>Protected against data loss: an original is deleted only after its encrypted copy has been written, read back, and verified.</li>
+                                    <li>Documented the storage format, wrote a separate Python recovery tool, and set up GitHub Actions to run tests, lints, and dependency security checks.</li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="timelineUnit">
                                 <h4>SimpleSound <span class="timelineDate">2026 – Present</span></h4>
                                 <p>A music player that gets out of the way and just plays your music.</p>
                                 <ul>
