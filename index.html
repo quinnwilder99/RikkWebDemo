@@ -133,82 +133,6 @@
             font-weight: 700;
         }
 
-        /* ---- Cat Game ---- */
-        .game-hint {
-            font-size: 12px;
-            color: #999;
-            margin-top: 8px;
-            text-align: center;
-        }
-        #cat-game-wrap {
-            position: relative;
-            width: 100%;
-            max-width: 760px;
-            margin: 10px auto 0;
-            border: 3px solid #333;
-            border-radius: 6px;
-            overflow: hidden;
-            background: linear-gradient(to bottom, #8ecae6 0%, #8ecae6 70%, #6a994e 70%, #6a994e 100%);
-        }
-        #cat-game {
-            display: block;
-            width: 100%;
-            image-rendering: pixelated;
-            cursor: pointer;
-        }
-        #cat-game-overlay {
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: rgba(0,0,0,0.35);
-        }
-        #cat-game-overlay.hidden-overlay {
-            display: none;
-        }
-        #cat-game-play {
-            font-size: 18px;
-            font-weight: 700;
-            color: #fff;
-            background-color: #fdc750;
-            border: 3px solid #333;
-            border-radius: 8px;
-            padding: 10px 22px;
-            cursor: pointer;
-            box-shadow: 0 4px 0 #333;
-            transition: transform .1s ease;
-        }
-        #cat-game-play:hover {
-            background-color: #ffd970;
-        }
-        #cat-game-play:active {
-            transform: translateY(3px);
-            box-shadow: 0 1px 0 #333;
-        }
-        #cat-game-msg {
-            margin-top: 12px;
-            color: #fff;
-            font-size: 14px;
-            font-weight: 600;
-            text-shadow: 1px 1px 2px #000;
-            text-align: center;
-            padding: 0 10px;
-        }
-        #cat-game-msg.hidden {
-            display: none;
-        }
-        #cat-game-score {
-            position: absolute;
-            top: 8px;
-            right: 12px;
-            font-size: 14px;
-            font-weight: 700;
-            color: #fff;
-            text-shadow: 1px 1px 2px #000;
-        }
-
         /* ---- Background pixel rain (page background only, never under text) ---- */
         #bg-pixel-rain {
             position: fixed;
@@ -310,6 +234,7 @@
                 12px 8px 0 0 var(--cat-body-on);
         }
     </style>
+    <link rel="stylesheet" href="css/movement.css" type="text/css" />
     <!-- FANCY UPGRADES v2 — CSS -->
     <style>
     /* Scroll Progress Bar */
@@ -497,19 +422,29 @@
                     <li><label>Legal name</label><span>Nhat Minh Dinh</span></li>
                 </ul>
 
-                <!-- Mini Game -->
+                <!-- Watch movement showcase (pictures only, see js/movement.js) -->
                 <div id="blurb">
-                    <div class="cover-letter">
-                        <h3>Bored? Play a game.</h3>
-                        <div id="cat-game-wrap">
-                            <canvas id="cat-game" width="760" height="220"></canvas>
-                            <div id="cat-game-overlay">
-                                <button id="cat-game-play" type="button">▶ Play</button>
-                                <p id="cat-game-msg" class="hidden">Game Over — press Space or tap to retry</p>
-                            </div>
-                            <div id="cat-game-score">Score: 0</div>
+                    <div class="cover-letter" id="movement">
+                        <h3>On the bench: a watch movement</h3>
+                        <p class="mv-intro">A mechanical movement I'm working on. It ticks, and it comes apart.</p>
+                        <div class="mv-stage">
+                            <canvas role="img" aria-label="Rendering of a mechanical watch movement that opens into its separate parts"></canvas>
+                            <noscript><img src="images/movement/open1.webp" alt="A mechanical watch movement, taken apart into its layers"></noscript>
+                            <div class="mv-tip" hidden></div>
                         </div>
-                        <p class="game-hint">Press Space / Tap to jump over the snakes 🐍</p>
+                        <div class="mv-row">
+                            <button class="mv-open" type="button">Take it apart</button>
+                            <input type="range" min="0" max="1000" value="0" step="1" aria-label="Take the movement apart">
+                        </div>
+                        <div class="mv-chips" role="group" aria-label="Show one part of the movement">
+                            <button type="button" data-g="b" aria-pressed="false">Bridges</button>
+                            <button type="button" data-g="w" aria-pressed="false">Barrels</button>
+                            <button type="button" data-g="t" aria-pressed="false">Gear train</button>
+                            <button type="button" data-g="e" aria-pressed="false">Escapement</button>
+                            <button type="button" data-g="r" aria-pressed="false">Power reserve</button>
+                            <button type="button" data-g="d" aria-pressed="false">Dial side</button>
+                        </div>
+                        <p class="mv-note" aria-live="polite">Drag the picture or the slider. Once it's apart, hover or tap a part to see its name.</p>
                     </div>
                 </div>
             </div>
@@ -712,7 +647,23 @@
                                 <h2 class="title">LOLwatch — Live Demo</h2>
                                 <span class="categorie">Web Development</span> 
                             </a>
-                    	</li>                         
+                    	</li>
+
+                        <li class="apps opensource">
+                            <a href="https://github.com/quinnwilder99/file_locker" target="_new" title="File Locker: encrypted folder vaults for Windows that open as a drive. Built with Rust.">
+                                <img src="portfolio/file-locker.png" alt="File Locker app icon">
+                                <h2 class="title">File Locker</h2>
+                                <span class="categorie">Apps / Security</span>
+                            </a>
+                        </li>
+
+                        <li class="apps opensource">
+                            <a href="https://github.com/quinnwilder99/droplock" target="_new" title="Droplock: a single .exe that locks any Windows folder with a password. Nothing to install. Built with Rust.">
+                                <img src="portfolio/droplock.png" alt="Droplock app icon">
+                                <h2 class="title">Droplock</h2>
+                                <span class="categorie">Apps / Security</span>
+                            </a>
+                        </li>                         
                         
                         <li class="apps opensource">
                             <a href="portfolio/saapp-frontpage-testing.jpg" rel="portfolio[1]" title="AI Assistant for Students: an AI-integrated mobile app for managing schedules, materials, and academic opportunities." class="folio">
@@ -856,280 +807,6 @@
         });
 
         // ---------------------------------------------------------------
-        // Cat vs Snakes — mini game (Chrome-dino style)
-        // ---------------------------------------------------------------
-        document.addEventListener('DOMContentLoaded', function () {
-            var canvas = document.getElementById('cat-game');
-            if (!canvas) return;
-            var ctx = canvas.getContext('2d');
-
-            // Internal logical resolution (canvas is CSS-scaled to fit container)
-            var W = 760, H = 220;
-            canvas.width = W;
-            canvas.height = H;
-
-            var overlay = document.getElementById('cat-game-overlay');
-            var playBtn = document.getElementById('cat-game-play');
-            var msgEl = document.getElementById('cat-game-msg');
-            var scoreEl = document.getElementById('cat-game-score');
-
-            var GROUND_Y = H - 50;
-
-            var PALETTE = {
-                sky1: '#8ecae6', sky2: '#bde0fe',
-                grass: '#6a994e', dirt: '#a98467',
-                catBody: '#e8a33d', catBelly: '#fff3d6', catEar: '#c97a1a',
-                catEye: '#222', catNoseLine: '#222',
-                snakeBody: '#52b788', snakeBody2: '#2d6a4f', snakeEye: '#fff',
-                cloud: '#ffffff'
-            };
-
-            var state = 'idle'; // idle | running | over
-            var score = 0;
-            var speed = 5;
-            var baseSpeed = 5;
-            var gravity = 0.85;
-            var groundOffset = 0;
-
-            var cat = {
-                x: 70, y: GROUND_Y - 36, w: 40, h: 36,
-                vy: 0, jumping: false, frame: 0, frameTimer: 0
-            };
-
-            var obstacles = [];
-            var spawnTimer = 0;
-            var spawnInterval = 90;
-            var clouds = [
-                { x: 100, y: 30, s: 1 }, { x: 320, y: 55, s: 0.7 }, { x: 560, y: 25, s: 1.2 }
-            ];
-
-            function resetGame() {
-                score = 0;
-                speed = baseSpeed;
-                cat.y = GROUND_Y - cat.h;
-                cat.vy = 0;
-                cat.jumping = false;
-                obstacles = [];
-                spawnTimer = 0;
-                spawnInterval = 90;
-                groundOffset = 0;
-            }
-
-            function jump() {
-                if (state === 'idle') { startGame(); return; }
-                if (state === 'over') { startGame(); return; }
-                if (state === 'running' && !cat.jumping) {
-                    cat.vy = -13.5;
-                    cat.jumping = true;
-                }
-            }
-
-            function startGame() {
-                resetGame();
-                state = 'running';
-                overlay.classList.add('hidden-overlay');
-                playBtn.style.display = '';
-                msgEl.classList.add('hidden');
-                requestAnimationFrame(loop);
-            }
-
-            function endGame() {
-                state = 'over';
-                overlay.classList.remove('hidden-overlay');
-                playBtn.style.display = 'none';
-                msgEl.classList.remove('hidden');
-                msgEl.textContent = 'Game Over — Score ' + Math.floor(score) + ' — press Space or tap to retry';
-            }
-
-            // ---- Drawing helpers (pixel-block style, no image assets needed) ----
-            function drawBackground() {
-                // sky
-                var grad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
-                grad.addColorStop(0, PALETTE.sky2);
-                grad.addColorStop(1, PALETTE.sky1);
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, 0, W, GROUND_Y);
-
-                // clouds (parallax, slow scroll)
-                ctx.fillStyle = PALETTE.cloud;
-                clouds.forEach(function (c) {
-                    c.x -= speed * 0.15;
-                    if (c.x < -60) c.x = W + 60;
-                    drawCloud(c.x, c.y, c.s);
-                });
-
-                // ground
-                ctx.fillStyle = PALETTE.grass;
-                ctx.fillRect(0, GROUND_Y, W, H - GROUND_Y);
-                ctx.fillStyle = PALETTE.dirt;
-                ctx.fillRect(0, GROUND_Y + 10, W, H - GROUND_Y - 10);
-
-                // scrolling dashed ground line for motion feel
-                ctx.fillStyle = '#557a46';
-                var dashW = 18, gap = 14;
-                groundOffset = (groundOffset + speed) % (dashW + gap);
-                for (var x = -dashW + (dashW + gap - groundOffset); x < W; x += dashW + gap) {
-                    ctx.fillRect(x, GROUND_Y + 2, dashW, 4);
-                }
-            }
-
-            function drawCloud(x, y, s) {
-                ctx.beginPath();
-                ctx.arc(x, y, 10 * s, 0, Math.PI * 2);
-                ctx.arc(x + 12 * s, y - 6 * s, 8 * s, 0, Math.PI * 2);
-                ctx.arc(x + 22 * s, y, 10 * s, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            function drawCat() {
-                var x = cat.x, y = cat.y, w = cat.w, h = cat.h;
-                cat.frameTimer++;
-                if (cat.frameTimer > 6) { cat.frame = (cat.frame + 1) % 2; cat.frameTimer = 0; }
-
-                // body
-                ctx.fillStyle = PALETTE.catBody;
-                ctx.fillRect(x, y + 8, w, h - 14);
-                // belly
-                ctx.fillStyle = PALETTE.catBelly;
-                ctx.fillRect(x + 6, y + 16, w - 14, h - 20);
-                // head
-                ctx.fillStyle = PALETTE.catBody;
-                ctx.fillRect(x + w - 18, y, 18, 18);
-                // ears
-                ctx.fillStyle = PALETTE.catEar;
-                ctx.fillRect(x + w - 18, y - 6, 6, 6);
-                ctx.fillRect(x + w - 6, y - 6, 6, 6);
-                // eye
-                ctx.fillStyle = PALETTE.catEye;
-                ctx.fillRect(x + w - 8, y + 6, 3, 3);
-                // legs (alternate frame = running animation), frozen while jumping
-                ctx.fillStyle = PALETTE.catEar;
-                if (cat.jumping) {
-                    ctx.fillRect(x + 4, y + h - 8, 6, 8);
-                    ctx.fillRect(x + w - 14, y + h - 8, 6, 8);
-                } else if (cat.frame === 0) {
-                    ctx.fillRect(x + 4, y + h - 8, 6, 10);
-                    ctx.fillRect(x + w - 14, y + h - 4, 6, 6);
-                } else {
-                    ctx.fillRect(x + 4, y + h - 4, 6, 6);
-                    ctx.fillRect(x + w - 14, y + h - 8, 6, 10);
-                }
-                // tail
-                ctx.fillStyle = PALETTE.catBody;
-                ctx.fillRect(x - 8, y + 10, 10, 5);
-            }
-
-            function spawnObstacle() {
-                var len = 2 + Math.floor(Math.random() * 3); // 2-4 segments
-                obstacles.push({
-                    x: W + 10,
-                    len: len,
-                    w: len * 16,
-                    h: 16,
-                    passed: false
-                });
-            }
-
-            function drawSnake(ob) {
-                var y = GROUND_Y - ob.h;
-                for (var i = 0; i < ob.len; i++) {
-                    ctx.fillStyle = (i % 2 === 0) ? PALETTE.snakeBody : PALETTE.snakeBody2;
-                    ctx.fillRect(ob.x + i * 16, y + (i % 2 === 0 ? 0 : 3), 16, 16);
-                }
-                // head + eye at the front (left side, direction of travel)
-                ctx.fillStyle = PALETTE.snakeBody;
-                ctx.fillRect(ob.x - 4, y - 2, 14, 14);
-                ctx.fillStyle = PALETTE.snakeEye;
-                ctx.fillRect(ob.x, y + 2, 2, 2);
-            }
-
-            function rectsOverlap(ax, ay, aw, ah, bx, by, bw, bh) {
-                return ax < bx + bw && ax + aw > bx && ay < by + bh && ay + ah > by;
-            }
-
-            function update() {
-                // difficulty ramps with score
-                speed = baseSpeed + Math.min(score / 250, 7);
-                spawnInterval = Math.max(40, 90 - Math.floor(score / 20));
-
-                // cat physics
-                cat.vy += gravity;
-                cat.y += cat.vy;
-                if (cat.y >= GROUND_Y - cat.h) {
-                    cat.y = GROUND_Y - cat.h;
-                    cat.vy = 0;
-                    cat.jumping = false;
-                }
-
-                // spawn + move obstacles
-                spawnTimer++;
-                if (spawnTimer >= spawnInterval) {
-                    spawnTimer = 0;
-                    spawnObstacle();
-                }
-                obstacles.forEach(function (ob) { ob.x -= speed; });
-                obstacles = obstacles.filter(function (ob) { return ob.x + ob.w > -20; });
-
-                // collision + scoring
-                var catHitX = cat.x + 8, catHitY = cat.y + 8, catHitW = cat.w - 14, catHitH = cat.h - 14;
-                for (var i = 0; i < obstacles.length; i++) {
-                    var ob = obstacles[i];
-                    var obY = GROUND_Y - ob.h;
-                    if (rectsOverlap(catHitX, catHitY, catHitW, catHitH, ob.x, obY, ob.w, ob.h)) {
-                        endGame();
-                        return;
-                    }
-                    if (!ob.passed && ob.x + ob.w < cat.x) {
-                        ob.passed = true;
-                        score += 10;
-                    }
-                }
-
-                score += 0.15;
-                scoreEl.textContent = 'Score: ' + Math.floor(score);
-            }
-
-            function render() {
-                ctx.clearRect(0, 0, W, H);
-                drawBackground();
-                obstacles.forEach(drawSnake);
-                drawCat();
-            }
-
-            function loop() {
-                if (state !== 'running') return;
-                update();
-                render();
-                requestAnimationFrame(loop);
-            }
-
-            // initial idle frame so canvas isn't blank before Play is pressed
-            render();
-
-            // ---- Input ----
-            playBtn.addEventListener('click', function (e) {
-                e.stopPropagation();
-                startGame();
-            });
-            canvas.addEventListener('click', function () {
-                if (state === 'running') jump();
-            });
-            document.addEventListener('keydown', function (e) {
-                if (e.code === 'Space' || e.key === ' ' || e.code === 'ArrowUp') {
-                    // Only hijack space if the game area is relevant / nothing else focused in a form field
-                    var tag = document.activeElement ? document.activeElement.tagName : '';
-                    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-                    e.preventDefault();
-                    jump();
-                }
-            });
-            // touch support for the overlay retry message tap
-            overlay.addEventListener('click', function () {
-                if (state === 'over') startGame();
-            });
-        });
-
-        // ---------------------------------------------------------------
         // Pixel-cat skill ratings — mark filled cats based on data-rat
         // (custom.js still builds the 7 <span> placeholders; we just
         // flag which ones count as "filled" with a class instead of
@@ -1261,6 +938,8 @@
             requestAnimationFrame(step);
         });
     </script>
+    <script src="js/movement-data.js"></script>
+    <script src="js/movement.js"></script>
     <!-- FANCY UPGRADES v2 — JavaScript -->
     <script>
     (function(){

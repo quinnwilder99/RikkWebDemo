@@ -1,0 +1,13 @@
+# CAD and 3D models stay private: this repo and the site are public
+*.step
+*.stp
+*.brep
+*.iges
+*.igs
+*.stl
+*.obj
+*.3mf
+*.glb
+*.gltf
+*.blend
+*.npz
